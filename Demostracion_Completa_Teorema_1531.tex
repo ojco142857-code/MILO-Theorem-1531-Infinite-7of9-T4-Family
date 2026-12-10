@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+
+\title{\textbf{Demostración completa y autocontenida del Teorema \#1531}\\[0.35em]
+\large Infinitud constructiva de la familia primitiva $\mathcal{F}_{\mathrm{MILO}\text{-}7/9}$ en geometría $T_4$ (\texttt{infinitud\_familia\_7de9\_T4\_primitiva\_8\_150})}
+
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+
+En el proyecto MILO, el problema central es la existencia o imposibilidad de un cuadrado mágico $3\times 3$ de nueve cuadrados perfectos enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) distintos y primitivos ($9/9$). Tras el cierre formal de los niveles $N_1$ (centros primos) y $N_2$ (centros biprimos), la investigación principal se concentra en el Nivel~3 ($N_3$, centros triprimos). Complementariamente, la Sección~8.150 desarrolla una teoría exacta para el régimen \emph{con signo} ($\pm z^2$, cinco entradas positivas y dos negativas) en geometría $T_4$ (lados opuestos no cuadrados, estrictamente distinta de AB1).
+
+\medskip
+\noindent\textbf{Enunciado completo (Teorema \#1531).}
+Para todo número natural $N \in \mathbb{N}$ existen enteros $a,b,c,d \in \mathbb{Z}$ tales que:
+\[
+a > N,\quad b > 0,\quad a \neq b,\quad \gcd(|a|,|b|)=1,\quad 2a^2-b^2 = c^2,\quad a^2+8b^2 = d^2,
+\]
+y la matriz $\mathbf{M}_{T_4}(a,b)$ cumple $c_{11} = 4a^2b^2 > 4N^2$, es mágica (ocho sumas iguales a $12a^2b^2$), posee siete cuadrados con signo ($\pm z^2$, $+5/-2$) en geometría $T_4$, tiene nueve entradas no nulas y distintas dos a dos, y es primitiva ($\gcd = 1$).
+
+\medskip
+\noindent\textbf{Motores estructurales adjuntos:}
+\begin{enumerate}
+  \item \emph{Motor~1} (\texttt{cota\_centro\_arbitrario\_y\_unicidad\_1531}): existencia de centro $E > B$ para cualquier umbral entero $B \in \mathbb{Z}$.
+  \item \emph{Motor~2} (\texttt{infinitud\_estricta\_orbitas\_primitivas\_1531}): para toda lista finita $L \subset \mathbb{Z}$ existe $\mathbf{M}_{T_4}(a,b)$ primitiva con $E \notin L$ (infinitud estricta de órbitas diédricas/de escala).
+  \item \emph{Motor~3} (\texttt{puente\_polinomico\_grado6\_y\_testigos\_N0\_N1\_1531}): identidades algebraicas exactas del puente polinómico de grado $6$ y testigos coprimos de $N=0$ y $N=1$.
+  \item \emph{Motor~4} (\texttt{cota\_lineal\_denominador\_y\_necesidad\_coprimalidad\_1531}): cota $2a+b_s+c_s < 6a$ y necesidad de $a \ge 2$ con $\gcd(a,|b_s|)=1$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#1531 certifica incondicionalmente la infinitud constructiva de la familia primitiva $7/9$ \emph{con signo} ($\pm z^2$, geometría $T_4$). No produce soluciones estrictamente positivas ($+z^2 > 0$) ni cierra un segundo $7/9$ positivo distinto de AB1, $8/9$ positivo, el Nivel~$N_3$ ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section*{Paso 1. Extracción del escalón $N$ en la torre $E_{\mathrm{MILO}}$}
+
+Fijado $N \in \mathbb{N}$, el Teorema~\#1530 (\texttt{torre\_duplicacion\_sin\_cancelacion\_E\_MILO\_8\_150}) suministra la cuaterna natural $(r,s,z,w) = \mathrm{pasoTorre}(N)$ verificando:
+\[
+s^2 = z^2 + w^2,\qquad r^2 = s^2 + 16w^2 = z^2 + 17w^2,\qquad r,s,z > 0,\qquad w \ge 3\cdot 2^N,\qquad \gcd(r,w)=1.
+\]
+En particular, $w \ge 3\cdot 2^N > 0$ y, en $\mathbb{Z}$, se cumple la identidad producto
+\[
+(rs)^2 = r^2 s^2 = (z^2 + 17w^2)(z^2 + w^2).
+\]
+
+\section*{Paso 2. Construcción del puente polinómico de grado $6$}
+
+Sobre $(r,s,z,w) \in \mathbb{Z}_{>0}^4$ se definen los cuatro enteros:
+\begin{align*}
+A &= 48 r s w^3 z + 153 w^6 + 307 w^4 z^2 + 27 w^2 z^4 + z^6,\\
+B &= -6 r s w^3 z - 6 r s w z^3 + 153 w^6 + w^4 z^2 - 25 w^2 z^4 - z^6,\\
+C &= 102 r s w^3 z + 6 r s w z^3 + 153 w^6 + 289 w^4 z^2 + 7 w^2 z^4 - z^6,\\
+D &= 16 r s w z^3 + 459 w^6 + 153 w^4 z^2 + 81 w^2 z^4 + 3 z^6.
+\end{align*}
+Como todos los coeficientes de $A$ son positivos y $r,s,z,w > 0$, se tiene inmediatamente $A > 0$. Expandiendo polinómicamente en $\mathbb{Z}[r,s,z,w]$ y sustituyendo $(rs)^2 = (z^2+17w^2)(z^2+w^2)$ se obtienen las identidades exactas:
+\begin{align*}
+2A^2 - B^2 - C^2 &= -72 w^2 z^2 (9w^2+z^2)^2 \big((rs)^2 - (z^2+17w^2)(z^2+w^2)\big) = 0,\\
+A^2 + 8B^2 - D^2 &= 32 w^2 z^2 (9w^2+z^2)^2 \big((rs)^2 - (z^2+17w^2)(z^2+w^2)\big) = 0.
+\end{align*}
+Asimismo, sumando $2A+B+C$ se cancelan los términos de grado $6$ sin $w^2$ y se factoriza exactamente:
+\[
+2A + B + C = 4w^2\big(48 r s w z + 153 w^4 + 226 w^2 z^2 + 9 z^4\big) > 0.
+\]
+Por último, sustituyendo $r^2 = z^2 + 17w^2$ y expandiendo ambos miembros se verifica la identidad de retorno:
+\[
+r^2(2A + B + C) = w^2 \cdot 2(17A + 8C + 3D).
+\]
+
+\section*{Paso 3. Reducción por $g = \gcd(|A|,|B|)$ y divisibilidad por $w^2$}
+
+Sea $g = \gcd(|A|,|B|) \in \mathbb{N}$. Como $A > 0$, resulta $g > 0$. Existen enteros $a, b_s \in \mathbb{Z}$ con $A = ga$, $B = gb_s$, $a > 0$ y $\gcd(|a|,|b_s|) = 1$. De $2A^2 - B^2 = C^2$ se sigue $g^2 \mid C^2$ en $\mathbb{Z}$, luego $g^2 \mid |C|^2$ en $\mathbb{N}$ y por tanto $g \mid |C|$, de modo que $C = g c_s$ para algún $c_s \in \mathbb{Z}$. Análogamente, de $A^2 + 8B^2 = D^2$ se deduce $D = g d_s$. Cancelando $g^2 > 0$ y $g > 0$ respectivamente obtenemos:
+\[
+2a^2 - b_s^2 = c_s^2,\qquad a^2 + 8b_s^2 = d_s^2,\qquad 2a + b_s + c_s > 0,
+\]
+\[
+r^2(2a + b_s + c_s) = w^2 \cdot 2(17a + 8c_s + 3d_s).
+\]
+De $\gcd(r,w) = 1$ se sigue $\gcd(w^2, r^2) = 1$. Como $w^2$ divide al producto $r^2(2a+b_s+c_s)$, necesariamente $w^2 \mid (2a + b_s + c_s)$. Siendo $2a + b_s + c_s > 0$, se concluye la desigualdad fundamental:
+\[
+w^2 \le 2a + b_s + c_s.
+\]
+
+\section*{Paso 4. Cota lineal del denominador y crecimiento exponencial $a > 4^N > N$}
+
+De $2a^2 - b_s^2 = c_s^2 \ge 0$ con $a > 0$ se tiene $b_s^2 \le 2a^2 < 4a^2$, luego $b_s < 2a$, y análogamente $c_s^2 \le 2a^2 < 4a^2$, luego $c_s < 2a$. Sumando:
+\[
+2a + b_s + c_s < 2a + 2a + 2a = 6a.
+\]
+Combinando con $w \ge 3\cdot 2^N$ se obtiene
+\[
+9 \cdot 4^N = (3\cdot 2^N)^2 \le w^2 \le 2a + b_s + c_s < 6a \implies 4^N < \frac{3}{2}\cdot 4^N < a.
+\]
+Como por inducción elemental $N < 4^N$ para todo $N \in \mathbb{N}$ (base $0 < 1$; paso $k+1 \le 4^k < 4\cdot 4^k = 4^{k+1}$), resulta $a > 4^N > N$ y en particular $a \ge 2$ (pues $4^N \ge 1$).
+
+\section*{Paso 5. Positividad, no degeneración y aplicación del Teorema \#1529}
+
+Fijamos $b = |b_s|$, $c = |c_s|$ y $d = |d_s|$. Entonces $\gcd(|a|,|b|) = \gcd(|a|,|b_s|) = 1$, $2a^2-b^2=c^2$ y $a^2+8b^2=d^2$.
+\begin{itemize}
+  \item Si $b = 0$, entonces $1 = \gcd(|a|,0) = |a|$, contradiciendo $a \ge 2$; por tanto $b > 0$.
+  \item Si $a = b$, entonces $1 = \gcd(|a|,|a|) = |a|$, contradiciendo $a \ge 2$; por tanto $a \neq b$. (Si se relaja $a \ge 2$, la tupla $(1,1,1,3)$ cumple $2\cdot 1^2-1^2=1^2$ y $1^2+8\cdot 1^2=3^2$, pero colapsa con $c_{00} = c_{11} = c_{22} = 4$ en $\mathbf{M}_{T_4}(1,1)$.)
+\end{itemize}
+Todas las hipótesis del Teorema~\#1529 quedan satisfechas, lo que certifica que $\mathbf{M}_{T_4}(a,b)$ es mágica, tiene $7$ cuadrados con signo ($+5/-2$) en geometría $T_4$, $9$ entradas no nulas y distintas, y es primitiva. Finalmente, como $a > N \ge 0$ y $b \ge 1$, su centro cumple $c_{11} = 4a^2b^2 > 4N^2$.
+
+Para el Motor~1 (umbral arbitrario $B \in \mathbb{Z}$), basta elegir $N = |B|+1$, de modo que $B \le N \le 4N^2 < c_{11}$. Para el Motor~2 (lista finita $L \subset \mathbb{Z}$), tomamos $B = \max(0, \max L)$ por inducción en $L$; el centro resultante cumple $x < c_{11}$ para todo $x \in L$, luego $c_{11} \notin L$, demostrando la infinitud estricta de órbitas primitivas.
+
+\section*{Paso 6. Correspondencia formal en Lean~4.36.0 y alcance honesto}
+
+Los módulos \texttt{Teorema1531InfinitudFamilia7de9T4.lean} (extracto puro de \texttt{FORMAL\_N3/FamiliaInfinita7de9\_ConSigno\_y\_K3\_8\_150.lean}, líneas 21--825) y \texttt{Teorema1531InfinitudFamilia7de9T4Verificado.lean} compilan en serie con \texttt{EXIT\_CODE\_1 = 0}, \texttt{EXIT\_CODE\_2 = 0}, $0$ \texttt{sorry}, $0$ \texttt{sorryAx}, sin \texttt{native\_decide} y exclusivamente sobre axiomas estándar (\texttt{[propext, Classical.choice, Quot.sound]}) en las $6/6$ declaraciones:
+\begin{itemize}
+  \item \texttt{infinitud\_familia\_7de9\_T4\_primitiva\_8\_150} (Teorema~\#1531 puro),
+  \item \texttt{cota\_centro\_arbitrario\_y\_unicidad\_1531} (Motor~1),
+  \item \texttt{infinitud\_estricta\_orbitas\_primitivas\_1531} (Motor~2),
+  \item \texttt{puente\_polinomico\_grado6\_y\_testigos\_N0\_N1\_1531} (Motor~3),
+  \item \texttt{cota\_lineal\_denominador\_y\_necesidad\_coprimalidad\_1531} (Motor~4),
+  \item \texttt{teorema\_1531\_maestro\_infinitud\_7de9\_T4} (Teorema Maestro).
+\end{itemize}
+Queda explícitamente acotado que el resultado pertenece al régimen con signo ($\pm z^2$, geometría $T_4$) y no resuelve el régimen estrictamente positivo ($+z^2 > 0$) de MILO ($7/9$ distinto de AB1, $8/9$, $N_3$ global ni $9/9$ general).
+
+\end{document}

@@ -1,0 +1,54 @@
+VERIFICACIÓN FINAL FORMAL — LOGRO MATEMÁTICO #13 (TEOREMA #1531 DE MILO)
+=========================================================================
+
+Fecha y hora local (Honda, Tolima, Colombia): 2026-12-09 14:27:03 -05:00
+Proyecto: MILO — Cuadrados Mágicos 3×3 de Cuadrados Perfectos
+Teorema: #1531 del Índice Maestro (`infinitud_familia_7de9_T4_primitiva_8_150`)
+Fuente en MILO: FORMAL_N3/FamiliaInfinita7de9_ConSigno_y_K3_8_150.lean (Sección 8.150, líneas 21–825)
+
+1. ENTORNO Y EJECUCIÓN SERIAL
+-----------------------------
+- Toolchain: leanprover/lean4:v4.36.0 (Release, x86_64-unknown-linux-gnu)
+- Modo: ejecución estrictamente serial (`LEAN_NUM_THREADS=1`, `-j 1`)
+- Procesos Lean activos antes y después: `LEAN_ACTIVOS_INICIO: 0`, `LEAN_ACTIVOS: 0`
+- Archivo 1 (`Teorema1531InfinitudFamilia7de9T4.lean`): `EXIT_CODE_1: 0` (0 errores, 0 warnings)
+- Archivo 2 (`Teorema1531InfinitudFamilia7de9T4Verificado.lean`): `EXIT_CODE_2: 0` (0 errores, 0 warnings)
+- `sorry`: 0 | `sorryAx`: 0 | `native_decide`: 0
+
+2. AUDITORÍA `#print axioms` (6/6 DECLARACIONES — SOLO AXIOMAS ESTÁNDAR)
+------------------------------------------------------------------------
+- `MILO_Seccion_8_150.infinitud_familia_7de9_T4_primitiva_8_150`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.cota_centro_arbitrario_y_unicidad_1531`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.infinitud_estricta_orbitas_primitivas_1531`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.puente_polinomico_grado6_y_testigos_N0_N1_1531`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.cota_lineal_denominador_y_necesidad_coprimalidad_1531`
+  -> `[propext, Classical.choice, Quot.sound]`
+- `MILO_Seccion_8_150.teorema_1531_maestro_infinitud_7de9_T4`
+  -> `[propext, Classical.choice, Quot.sound]`
+
+3. VERIFICACIÓN INDEPENDIENTE EN SYMPY 1.14.0 (ARITMÉTICA EXACTA)
+-----------------------------------------------------------------
+- Comprobadas simbólicamente las 4 identidades del puente polinómico de grado 6:
+  `2A^2 - B^2 = C^2`, `A^2 + 8B^2 = D^2`, `2A + B + C = 4w^2(...)`,
+  `r^2(2A + B + C) = w^2 * 2(17A + 8C + 3D)`.
+- Testigo `N = 0`: `g = 9409 = 97^2`, `(a, b, c, d) = (97, 7, 137, 99)`,
+  `2a + b_s + c_s = 324 = 36 * 3^2`, `E = 4 a^2 b^2 = 1358^2 = 1.844.164`.
+- Testigo `N = 1`: `g = 9409 = 97^2`,
+  `(a, b, c, d) = (760738753716514369, 173121676887959471, 1061826627940650191, 904705682238233667)`,
+  `E = 4 a^2 b^2` de 71 dígitos decimales.
+
+4. COMPILACIÓN DE DOCUMENTOS LATEX (MIKTEX, 3 PASADAS EN DIRECTORIO TEMPORAL)
+-----------------------------------------------------------------------------
+- `Articulo_Cientifico_Teorema_1531.pdf`: OK | 4 páginas | 430.497 bytes | 0 errores | 0 referencias indefinidas
+- `Demostracion_Completa_Teorema_1531.pdf`: OK | 4 páginas | 292.218 bytes | 0 errores | 0 referencias indefinidas
+
+5. DELIMITACIÓN HONESTA DEL ALCANCE
+-----------------------------------
+Este logro certifica incondicionalmente la infinitud constructiva de órbitas primitivas de
+la familia `F_{MILO-7/9}` en el régimen con signo (`±z^2`, `+5/-2`, geometría `T4`, distinta
+de AB1). No produce soluciones estrictamente positivas (`+z^2 > 0`) ni cierra el Nivel 3 (`N3`)
+ni el problema general `9/9` (`ω(E) >= 4`).

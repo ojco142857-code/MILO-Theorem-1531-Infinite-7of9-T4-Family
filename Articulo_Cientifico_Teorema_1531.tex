@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}{Proposición}
+\newtheorem{lemma}{Lema}
+\newtheorem{remark}{Observación}
+
+\title{\textbf{Infinitud constructiva de la familia primitiva $\mathcal{F}_{\mathrm{MILO}\text{-}7/9}$ de cuadrados mágicos $3\times 3$ con signo en geometría $T_4$}\\[0.35em]
+\large Teorema \#1531 del Índice Maestro de MILO (\texttt{infinitud\_familia\_7de9\_T4\_primitiva\_8\_150})}
+
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{9 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En este artículo se establece y verifica formalmente en Lean~4.36.0 + Mathlib el Teorema~\#1531 del Índice Maestro del proyecto MILO (\texttt{infinitud\_familia\_7de9\_T4\_primitiva\_8\_150}): para todo umbral arbitrario $N \in \mathbb{N}$ existe una cuaterna de enteros positivos coprimos $(a,b,c,d)$ con $a > N$, $a \neq b$, $\gcd(a,b)=1$, $2a^2-b^2=c^2$ y $a^2+8b^2=d^2$ tal que la matriz paramétrica $\mathbf{M}_{T_4}(a,b)$ constituye un cuadrado mágico $3\times 3$ primitivo ($\gcd = 1$), con las ocho sumas iguales, nueve entradas no nulas y distintas por pares, centro cuadrado positivo $E = 4a^2b^2 > 4N^2$ y exactamente siete cuadrados perfectos con signo ($+5$ positivos y $-2$ negativos) en geometría $T_4$ (lados opuestos no cuadrados, estrictamente distinta de la configuración $T_6$ de AB1). La demostración enlaza la torre de duplicación entera sin cancelación en $E_{\mathrm{MILO}} : Y^2 = t(t-16)(t-17)$ (Teorema~\#1530) con el puente polinómico de grado $6$ hacia la intersección bicuadrática $(2A^2-B^2=C^2,\, A^2+8B^2=D^2)$, la reducción por $g = \gcd(|A|,|B|)$ y la cota lineal $w_N^2 \le 2a+b_s+c_s < 6a \Rightarrow a > 4^N > N$. Mediante cuatro motores estructurales adicionales se demuestra además que ninguna lista finita de centros agota $\mathcal{F}_{\mathrm{MILO}\text{-}7/9}$ (infinitud estricta de órbitas diédricas/de escala primitivas) y se certifican los dos primeros testigos exactos ($N=0$: $E = 1358^2$; $N=1$: $a$ de $18$ dígitos y $E$ de $71$ dígitos).
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado mágico de cuadrados, problema $9/9$, aproximaciones $7/9$ con signo, geometría $T_4$, curva elíptica $E_{\mathrm{MILO}}$, puente polinómico de grado $6$, Lean~4, verificación formal.
+
+\section{Introducción y alcance del resultado}
+
+El problema del cuadrado mágico $3\times 3$ de cuadrados perfectos ($9/9$) pregunta si existen nueve enteros positivos distintos $z_1,\dots,z_9 \in \mathbb{Z}_{>0}$ tales que sus cuadrados $+z_i^2 > 0$ formen una matriz $3\times 3$ cuyas tres filas, tres columnas y dos diagonales principales sumen todas $3E$ (con $E$ el valor central). Este problema clásico fue analizado sistemáticamente por Bremner~\cite{bremner1999,bremner2001} mediante curvas elípticas y superficies asociadas, y posteriormente por Cain~\cite{cain2023}, Rome y Yamagishi~\cite{romeyamagishi2023} y Auel y Singer~\cite{auelsinger2024} en el marco de la geometría aritmética y el principio de Hasse. En el dominio estrictamente positivo ($+z^2 > 0$), las mejores aproximaciones conocidas alcanzan $7/9$ mediante la construcción aislada de Andrew Bremner (AB1, centro $E = 425^2 = 180\,625$, geometría $T_6$).
+
+Dentro del programa de investigación MILO, los niveles $N_1$ (centros primos $E = p^{2a}$) y $N_2$ (centros biprimos $E = p^{2a}q^{2b}$) han sido cerrados formalmente en el régimen $9/9$ estrictamente positivo, concentrándose el frente principal en el Nivel~3 ($N_3$, centros triprimos $E = p^{2a}q^{2b}r^{2c}$). En paralelo, la Sección~8.150 estudia la geometría complementaria de cuadrados mágicos $3\times 3$ primitivos $7/9$ en el régimen \emph{con signo} ($\pm z^2$, con cinco entradas $+z^2 > 0$ y dos entradas $-z^2 < 0$), donde el Teorema~\#1529 construye la familia paramétrica $\mathbf{M}_{T_4}(a,b)$ y el Teorema~\#1530 certifica la torre entera sin cancelación en $E_{\mathrm{MILO}}$. El presente artículo documenta el Teorema~\#1531, que culmina ambos bloques demostrando la infinitud constructiva de órbitas primitivas en $\mathcal{F}_{\mathrm{MILO}\text{-}7/9}$.
+
+\begin{theorem}[Teorema \#1531 — \texttt{infinitud\_familia\_7de9\_T4\_primitiva\_8\_150}]
+Para todo umbral $N \in \mathbb{N}$ existen enteros $(a,b,c,d)$ con $a > N$, $b > 0$, $a \neq b$, $\gcd(|a|,|b|)=1$, $2a^2-b^2=c^2$ y $a^2+8b^2=d^2$ tales que la matriz $\mathbf{M}_{T_4}(a,b)$ satisface:
+\begin{enumerate}
+  \item centro cuadrado positivo $E = c_{11} = 4a^2b^2 > 4N^2$;
+  \item propiedad mágica completa (las $8$ sumas de filas, columnas y diagonales valen $3E$);
+  \item al menos siete entradas que son cuadrados perfectos con signo ($\pm z^2$: cinco positivas y dos negativas en geometría $T_4$);
+  \item nueve entradas no nulas y distintas dos a dos;
+  \item primitividad global ($\gcd$ de las nueve entradas igual a $1$).
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{Delimitación honesta del alcance.}
+Este teorema cierra incondicionalmente la existencia de infinitas órbitas diédricas y de escala primitivas de cuadrados mágicos $3\times 3$ del tipo $7/9$ \emph{con signo} ($\pm z^2$, distribución $+5/-2$, geometría $T_4$, estrictamente distinta de AB1). \emph{No} produce soluciones en el dominio estrictamente positivo ($+z^2 > 0$) que rige el problema principal de MILO (donde siguen abiertos un segundo $7/9$ positivo distinto de AB1, todo $8/9$ positivo, el cierre global de $N_3$ y el problema general $9/9$ con $\omega(E) \ge 4$).
+
+\section{Puente polinómico de grado $6$ desde $E_{\mathrm{MILO}}$}
+
+Sea $(r,s,z,w) = \mathrm{pasoTorre}(N)$ el $N$-ésimo escalón de la torre de duplicación entera sobre $E_{\mathrm{MILO}} : Y^2 = t(t-16)(t-17)$ (Teorema~\#1530), que verifica $s^2 = z^2+w^2$, $r^2 = z^2+17w^2$, $r,s,z,w > 0$, $w \ge 3\cdot 2^N$ y $\gcd(r,w)=1$.
+
+\begin{proposition}[Puente polinómico de grado $6$ — Motor~3]
+Defínanse los polinomios homogéneos de grado $6$ en $(r,s,z,w)$:
+\begin{align*}
+A &= 48 r s w^3 z + 153 w^6 + 307 w^4 z^2 + 27 w^2 z^4 + z^6,\\
+B &= -6 r s w^3 z - 6 r s w z^3 + 153 w^6 + w^4 z^2 - 25 w^2 z^4 - z^6,\\
+C &= 102 r s w^3 z + 6 r s w z^3 + 153 w^6 + 289 w^4 z^2 + 7 w^2 z^4 - z^6,\\
+D &= 16 r s w z^3 + 459 w^6 + 153 w^4 z^2 + 81 w^2 z^4 + 3 z^6.
+\end{align*}
+Si $s^2 = z^2+w^2$ y $r^2 = z^2+17w^2$, entonces:
+\begin{align}
+2A^2 - B^2 - C^2 &= -72 w^2 z^2 (9w^2+z^2)^2 \big((rs)^2 - (z^2+17w^2)(z^2+w^2)\big) = 0, \label{eq:C}\\
+A^2 + 8B^2 - D^2 &= 32 w^2 z^2 (9w^2+z^2)^2 \big((rs)^2 - (z^2+17w^2)(z^2+w^2)\big) = 0, \label{eq:D}\\
+2A + B + C &= 4w^2(48 r s w z + 153 w^4 + 226 w^2 z^2 + 9 z^4) > 0, \label{eq:den}\\
+r^2(2A+B+C) &= w^2 \cdot 2(17A + 8C + 3D). \label{eq:back}
+\end{align}
+\end{proposition}
+
+La identidad~\eqref{eq:back} es la inversión racional del morfismo elíptico: garantiza que el denominador $2A+B+C$ conserva intacta la divisibilidad por $w^2$ incluso después de dividir $(A,B,C,D)$ por el factor común $g = \gcd(|A|,|B|)$.
+
+\section{Reducción coprima, cota exponencial e infinitud de órbitas}
+
+Al definir $g = \gcd(|A|,|B|) > 0$ y escribir $A = g a$, $B = g b_s$, $C = g c_s$, $D = g d_s$ (donde $g \mid C$ y $g \mid D$ se siguen inmediatamente de $g^2 \mid C^2$ y $g^2 \mid D^2$), se obtiene una cuaterna primitiva con $a > 0$, $\gcd(|a|,|b_s|)=1$, $2a^2 - b_s^2 = c_s^2$, $a^2 + 8b_s^2 = d_s^2$, denominador reducido positivo $2a + b_s + c_s > 0$ y
+\begin{equation}
+r^2 (2a + b_s + c_s) = w^2 \cdot 2(17a + 8c_s + 3d_s).
+\end{equation}
+Como $\gcd(r,w)=1$ implica $\gcd(w^2, r^2)=1$, se deduce $w^2 \mid (2a + b_s + c_s)$ y, por positividad, $w^2 \le 2a + b_s + c_s$.
+
+\begin{lemma}[Cota lineal del denominador y desborde exponencial — Motor~4]
+Si $a > 0$ y $2a^2 - b_s^2 = c_s^2$, entonces $b_s < 2a$, $c_s < 2a$ y $2a + b_s + c_s < 6a$. En consecuencia,
+\[
+9 \cdot 4^N = (3\cdot 2^N)^2 \le w^2 \le 2a + b_s + c_s < 6a \implies a > \frac{3}{2}\cdot 4^N > 4^N > N,
+\]
+y en particular $a \ge 2$. Tomando $b = |b_s|$, $c = |c_s|$ y $d = |d_s|$, la coprimalidad $\gcd(a,b)=1$ junto con $a \ge 2$ fuerza $b > 0$ y $a \neq b$ (nótese que si $a=1$, el punto degenerado $(1,1,1,3)$ colapsa con $c_{00} = c_{11} = c_{22} = 4$).
+\end{lemma}
+
+Finalmente, aplicando el Teorema~\#1529 a $(a,b,c,d)$ se obtiene una matriz $\mathbf{M}_{T_4}(a,b)$ mágica, primitiva, $7/9$ con signo en geometría $T_4$, con $9$ entradas no nulas y distintas y centro $E = 4a^2b^2 > 4N^2$.
+
+\begin{proposition}[Infinitud estricta de órbitas primitivas — Motores~1 y~2]
+Para todo umbral entero $B \in \mathbb{Z}$ y toda lista finita de centros $L \subset \mathbb{Z}$, existe una matriz primitiva $\mathbf{M}_{T_4}(a,b) \in \mathcal{F}_{\mathrm{MILO}\text{-}7/9}$ cuyo centro $E = 4a^2b^2$ cumple $E > B$ y $E \notin L$. Dado que las simetrías diédricas $D_4$ conservan el centro $E$ y las soluciones primitivas tienen escala fijada ($\gcd = 1$), $\mathcal{F}_{\mathrm{MILO}\text{-}7/9}$ contiene infinitas órbitas primitivas dos a dos distintas.
+\end{proposition}
+
+\subsection*{Testigos exactos de los dos primeros niveles ($N=0$ y $N=1$)}
+Contrastados en SymPy~1.14.0 y certificados en Lean~4:
+\begin{itemize}
+  \item $N=0$: $(r,s,z,w) = (13,5,4,3)$, $g = 9409 = 97^2$, $(a,b,c,d) = (97,7,137,99)$, $2a+b_s+c_s = 324 = 36\cdot 3^2$, centro $E = 4\cdot 97^2 \cdot 7^2 = 1358^2 = 1\,844\,164$.
+  \item $N=1$: $(r,s,z,w) = (6529, 1921, 1121, 1560)$, $g = 9409 = 97^2$,
+  \begin{align*}
+    a &= 760\,738\,753\,716\,514\,369, & b &= 173\,121\,676\,887\,959\,471,\\
+    c &= 1\,061\,826\,627\,940\,650\,191, & d &= 904\,705\,682\,238\,233\,667,
+  \end{align*}
+  con centro $E = 4a^2b^2$ de $71$ dígitos decimales.
+\end{itemize}
+
+\section{Verificación formal en Lean~4.36.0 + Mathlib}
+
+La compilación estrictamente serial (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}, \texttt{LEAN\_ACTIVOS: 0}) de los módulos \texttt{Teorema1531InfinitudFamilia7de9T4.lean} y \texttt{Teorema1531InfinitudFamilia7de9T4Verificado.lean} concluyó con \texttt{EXIT\_CODE\_1 = 0}, \texttt{EXIT\_CODE\_2 = 0}, $0$ errores, $0$ \texttt{sorry}, $0$ \texttt{sorryAx} y sin \texttt{native\_decide}.
+
+\begin{center}
+\small
+\begin{tabular}{|l|p{5.5cm}|l|}
+\hline
+\textbf{Declaración Lean 4} & \textbf{Contenido matemático} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{infinitud\_familia\_7de9\_T4\_primitiva\_8\_150} & Teorema~\#1531 puro: $\forall N, \exists (a,b,c,d)$ primitiva $T_4$ con $a>N$, $E>4N^2$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\texttt{cota\_centro\_arbitrario\_y\_unicidad\_1531} & Motor~1: centro $E > B$ para todo $B \in \mathbb{Z}$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\texttt{infinitud\_estricta\_orbitas\_primitivas\_1531} & Motor~2: $\forall L : \mathrm{List}\ \mathbb{Z},\; \exists M,\; M.c_{11} \notin L$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\texttt{puente\_polinomico\_grado6\_y\_testigos\_N0\_N1\_1531} & Motor~3: puente grado $6$ y testigos exactos $N=0,1$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\texttt{cota\_lineal\_denominador\_y\_necesidad\_coprimalidad\_1531} & Motor~4: $2a+b_s+c_s < 6a$, $a \ge 2 \Rightarrow b>0,\, a\neq b$ & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\texttt{teorema\_1531\_maestro\_infinitud\_7de9\_T4} & Teorema Maestro unificado del Logro~\#13 & \texttt{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{bremner2001} A.~Bremner, \emph{On squares of squares II}, Acta Arithmetica \textbf{99} (2001), 289--308.
+\bibitem{cain2023} M.~Cain, \emph{Magic squares of squares and elliptic curves}, Notas técnicas y catálogo de aproximaciones $7/9$ (2023).
+\bibitem{romeyamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, prepublicación arXiv (2023).
+\bibitem{auelsinger2024} A.~Auel y J.~Singer, \emph{Arithmetic geometry of magic squares of squares}, prepublicación (2024).
+\bibitem{milo_formal} Proyecto MILO, \texttt{FORMAL\_N3/FamiliaInfinita7de9\_ConSigno\_y\_K3\_8\_150.lean}, líneas 21--825 (Sección~8.150, Teorema~\#1531).
+\bibitem{milo_demo} G.~A.~Rojas Avilés, \emph{Demostración completa del Teorema~\#1531 (\texttt{infinitud\_familia\_7de9\_T4\_primitiva\_8\_150})}, documento adjunto en el Logro Matemático~\#13 (2026).
+\end{thebibliography}
+
+\end{document}

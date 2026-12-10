@@ -1,0 +1,22 @@
+LEAN_ACTIVOS_INICIO: 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'MILO_Seccion_8_150.infinitud_familia_7de9_T4_primitiva_8_150' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.infinitud_familia_7de9_T4_primitiva_8_150' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.cota_centro_arbitrario_y_unicidad_1531' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO_Seccion_8_150.infinitud_estricta_orbitas_primitivas_1531' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.puente_polinomico_grado6_y_testigos_N0_N1_1531' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.cota_lineal_denominador_y_necesidad_coprimalidad_1531' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO_Seccion_8_150.teorema_1531_maestro_infinitud_7de9_T4' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
