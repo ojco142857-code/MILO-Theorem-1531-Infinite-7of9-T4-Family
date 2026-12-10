@@ -1,4 +1,4 @@
-# Logro Matemático #13 — Teorema #1531 de MILO (`infinitud_familia_7de9_T4_primitiva_8_150`)
+# Teorema #1531 de MILO (`infinitud_familia_7de9_T4_primitiva_8_150`)
 
 **Infinitud constructiva de la familia primitiva $\mathcal{F}_{\mathrm{MILO}\text{-}7/9}$ de cuadrados mágicos $3\times 3$ con signo en geometría $T_4$**  
 *Constructive infinitude of the primitive signed $7/9$ magic-square family $\mathcal{F}_{\mathrm{MILO}\text{-}7/9}$ in $T_4$ geometry*
